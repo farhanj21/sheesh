@@ -110,6 +110,10 @@ function formatToIsoDate(dateStr: string): string {
 export function getEventSchema(event: Event): WithContext<SchemaEvent> {
   const startDateIso = formatToIsoDate(event.date)
   const endDateIso = event.endDate ? formatToIsoDate(event.endDate) : startDateIso
+  // Offers became valid when the event was published; never later than the start date
+  const createdIso = event.createdAt ? formatToIsoDate(event.createdAt) : ''
+  const validFromIso =
+    /^\d{4}-\d{2}-\d{2}$/.test(createdIso) && createdIso <= startDateIso ? createdIso : startDateIso
 
   return {
     '@context': 'https://schema.org',
@@ -145,6 +149,7 @@ export function getEventSchema(event: Event): WithContext<SchemaEvent> {
       price: event.price !== undefined ? String(event.price) : '0',
       priceCurrency: event.currency || 'PKR',
       availability: 'https://schema.org/InStock',
+      validFrom: validFromIso,
       url: `${siteConfig.url}/events`
     }
   }
