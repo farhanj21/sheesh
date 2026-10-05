@@ -6,7 +6,7 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import { themeScript } from '@/lib/themeScript'
-import { siteConfig } from '@/lib/seo-utils'
+import { defaultOgImage, siteConfig } from '@/lib/seo-utils'
 import { getOrganizationSchema, renderJsonLd } from '@/lib/structured-data'
 
 const hkGrotesk = localFont({
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: defaultOgImage,
         width: 1200,
         height: 630,
         alt: siteConfig.name
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ['/images/og-image.jpg'],
+    images: [defaultOgImage],
   },
   manifest: '/manifest.json',
   icons: {

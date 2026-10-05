@@ -1,4 +1,4 @@
-import { siteConfig } from './seo-utils'
+import { defaultOgImage, siteConfig } from './seo-utils'
 import type { Event, Product, ReviewStats } from '@/types'
 import type { WithContext, Organization, LocalBusiness, BreadcrumbList, Event as SchemaEvent, Product as SchemaProduct, AggregateRating } from 'schema-dts'
 
@@ -41,7 +41,7 @@ export function getLocalBusinessSchema(): WithContext<LocalBusiness> {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: siteConfig.name,
-    image: `${siteConfig.url}/images/og-image.jpg`,
+    image: `${siteConfig.url}${defaultOgImage}`,
     '@id': siteConfig.url,
     url: siteConfig.url,
     telephone: siteConfig.phone,

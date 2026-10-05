@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getProductBySlug } from '@/lib/products-db'
 import { getReviewStats } from '@/lib/reviews-db'
 import { ProductDetail } from '@/components/products/ProductDetail'
+import { defaultOgImage, siteConfig } from '@/lib/seo-utils'
 import { getBreadcrumbSchema, getProductSchema, renderJsonLd } from '@/lib/structured-data'
 
 interface ProductPageProps {
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   }
 
   const primaryImage = product.images.find(img => img.isPrimary) || product.images[0]
+  const shareImage = primaryImage?.src || defaultOgImage
 
   return {
     title: `${product.name} - Sheesh Mirrorworks`,
@@ -31,14 +33,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       title: product.name,
       description: product.description,
       type: 'website',
-      images: primaryImage ? [primaryImage.src] : [],
-      siteName: 'Sheesh Mirrorworks'
+      locale: 'en_US',
+      url: `/products/${product.slug}`,
+      images: [{ url: shareImage, alt: primaryImage?.alt || product.name }],
+      siteName: siteConfig.name
     },
     twitter: {
       card: 'summary_large_image',
       title: product.name,
       description: product.description,
-      images: primaryImage ? [primaryImage.src] : []
+      images: [shareImage]
     },
     alternates: {
       canonical: `/products/${product.slug}`
