@@ -23,17 +23,6 @@ A modern, interactive, and minimalist e-commerce showcase website for Sheesh, fe
 - **Vercel Ready** - Optimized for serverless deployment
 - **Customizable UI** - Built with Tailwind, shadcn/ui, and Lucide icons
 
-## Tech Stack
-
-- **Next.js 15.1** - React framework with App Router
-- **TypeScript** - Type-safe development
-- **Tailwind CSS 4.0** - Utility-first CSS framework
-- **MongoDB** - Database for products and events
-- **Cloudinary** - Image and media management
-- **Framer Motion & GSAP** - Advanced animation libraries
-- **Embla Carousel** - Smooth, performant carousels
-- **Spline & OGL** - 3D interactive elements
-
 ## License
 
 All rights reserved - Sheesh 2026
